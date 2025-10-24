@@ -1,0 +1,170 @@
+/* ------------------------------
+   Global Styles
+--------------------------------- */
+body {
+  background-color: #e8f5e9;
+  font-family: "Segoe UI", Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  color: #1b5e20;
+}
+
+h2, h3, h4, h5, h6 {
+  color: #1b5e20;
+  font-weight: 600;
+}
+
+a {
+  color: #2e7d32;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ------------------------------
+   Layout
+--------------------------------- */
+.container-fluid {
+  padding: 20px 30px;
+}
+
+.panel {
+  background: #c8e6c9;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  margin-bottom: 10px;
+}
+
+.panel h5 {
+  font-weight: 600;
+  color: #2e7d32;
+  margin-bottom: 8px;
+}
+
+/* ------------------------------
+   KPI Cards
+--------------------------------- */
+.card-kpi {
+  background: #f9d663;
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease-in-out;
+}
+
+.card-kpi:hover {
+  transform: scale(1.03);
+}
+
+.kpi-title {
+  color: #33691e;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.kpi-value {
+  font-size: 46px;
+  font-weight: 700;
+  color: #212121;
+}
+
+.kpi-sub {
+  font-size: 13px;
+  color: #424242;
+}
+
+/* ------------------------------
+   Insights & Recommendation Boxes
+--------------------------------- */
+.insights {
+  background-color: #f1f8e9;
+  border-left: 6px solid #43a047;
+  padding: 12px;
+  border-radius: 8px;
+  color: #2e7d32;
+  font-size: 14px;
+}
+
+.recommendations {
+  background-color: #e8f5e9;
+  border-left: 6px solid #f9a825;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.recommendations h6 {
+  color: #33691e;
+  font-weight: 600;
+}
+
+/* ------------------------------
+   Table Styling
+--------------------------------- */
+table.table {
+  background-color: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+table.table thead {
+  background-color: #a5d6a7;
+  color: #1b5e20;
+}
+
+table.table tbody tr:hover {
+  background-color: #e0f2f1;
+}
+
+/* ------------------------------
+   Footer
+--------------------------------- */
+.footer {
+  font-size: 12px;
+  text-align: center;
+  padding: 12px;
+  color: #1b5e20;
+  background: #c8e6c9;
+  border-top: 1px solid #a5d6a7;
+  margin-top: 20px;
+}
+
+/* ------------------------------
+   Buttons & Filters
+--------------------------------- */
+.btn-outline-success {
+  border-color: #2e7d32;
+  color: #2e7d32;
+}
+
+.btn-outline-success:hover {
+  background-color: #2e7d32;
+  color: #ffffff;
+}
+
+/* ------------------------------
+   Map Container
+--------------------------------- */
+.map-container {
+  height: 320px;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 2px solid #a5d6a7;
+}
+
+/* ------------------------------
+   Responsive Tweaks
+--------------------------------- */
+@media (max-width: 768px) {
+  .kpi-value {
+    font-size: 36px;
+  }
+  .panel {
+    padding: 12px;
+  }
+}

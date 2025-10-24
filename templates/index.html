@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Air Quality Comparison Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap & Custom CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+    <!-- Plotly JS -->
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+  </head>
+
+  <body>
+    <!-- Header -->
+    <div style="background:#1b5e20; color:#fff; padding:15px 25px; border-radius:0 0 15px 15px;">
+      <h3 style="margin:0;">Air Quality Comparison Dashboard during Diwali</h3>
+      <p style="margin:4px 0 0 0; font-size:14px;">Analyzing Diwali-related AQI rise across Chennai and Delhi (2020–2025)</p>
+    </div>
+
+    <div class="container-fluid mt-3">
+
+      <!-- Top goal + download button -->
+      <div class="row mb-3">
+        <div class="col-md-9">
+          <div class="panel">
+            <strong>Goal:</strong>
+            Analyze how <span style="color:#d32f2f;">firecracker usage</span> and
+            <span style="color:#2e7d32;">environmental factors</span> affect air quality around Diwali each year,
+            comparing coastal (<b>Chennai</b>) vs landlocked (<b>Delhi</b>) cities.
+          </div>
+        </div>
+        <div class="col-md-3 text-end">
+          <a href="/download-report" class="btn btn-outline-success mt-2">⬇️ Download Yearwise CSV</a>
+        </div>
+      </div>
+
+      <!-- KPI cards section -->
+      <div class="row g-3 mb-4">
+        {% for city, metrics in cards.items() %}
+        <div class="col-lg-3 col-md-6">
+          <div class="card-kpi">
+            <div class="kpi-title">{{ city }} - Avg Start AQI</div>
+            <div class="kpi-value">{{ metrics.avg_start }}</div>
+            <div class="kpi-sub">Average AQI at start of year</div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="card-kpi">
+            <div class="kpi-title">{{ city }} - Avg Diwali AQI</div>
+            <div class="kpi-value">{{ metrics.avg_diwali }}</div>
+            <div class="kpi-sub">Average AQI during Diwali</div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="card-kpi">
+            <div class="kpi-title">{{ city }} - Avg % Increase</div>
+            <div class="kpi-value" style="color:#d32f2f;">{{ metrics.avg_pct_change }}%</div>
+            <div class="kpi-sub">Increase from Start → Diwali</div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="card-kpi">
+            <div class="kpi-title">{{ city }} - Avg Above Baseline</div>
+            <div class="kpi-value">{{ metrics.avg_excess }}</div>
+            <div class="kpi-sub">Excess vs safe limit</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- Charts and Map -->
+      <div class="row">
+        <!-- Left: Charts -->
+        <div class="col-lg-8">
+          <div class="panel mb-3">
+            {{ line_chart|safe }}
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="panel mb-3">
+                <h6>% Increase (Start → Diwali)</h6>
+                {{ pct_chart|safe }}
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="panel mb-3">
+                <h6>Diwali AQI vs Baseline</h6>
+                {{ baseline_chart|safe }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Map + Insights -->
+        <div class="col-lg-4">
+          <div class="panel mb-3">
+            <h5>Map (Diwali AQI Levels)</h5>
+            <div class="map-container">
+              {{ map_html|safe }}
+            </div>
+          </div>
+
+          <div class="panel mb-3 insights">
+            <h5>Pollution Insights (2020–2025)</h5>
+            <ul>
+              <li><b>Chennai:</b> AQI rose by <b>142%</b>, crossing the safe limit of 50 by over 110 points.</li>
+              <li><b>Delhi:</b> AQI rose by <b>99%</b>, maintaining high levels (>300 AQI).</li>
+              <li>Delhi remains roughly 2× more polluted than Chennai during Diwali.</li>
+              <li>The highest Diwali AQI spike was in <b>2024</b>.</li>
+              <li>Average AQI across both cities exceeds the safe baseline by ~175%.</li>
+            </ul>
+          </div>
+
+          <div class="panel mb-3 recommendations">
+            <h5>Recommendations (for 2026)</h5>
+
+            <h6>🌆 Chennai</h6>
+            <ul>
+              <li>Encourage <b>green crackers</b> and restrict time limits (8–10 PM).</li>
+              <li>Promote <b>community events</b> and <b>laser shows</b>.</li>
+              <li>Conduct <b>24-hour cleanup drives</b> post-Diwali.</li>
+            </ul>
+
+            <h6>🌁 Delhi</h6>
+            <ul>
+              <li>Enforce <b>cracker bans</b> and curb <b>stubble burning</b>.</li>
+              <li>Deploy <b>anti-smog towers</b> and real-time AQI alerts.</li>
+              <li>Reward <b>“Green Diwali”</b> initiatives by schools and RWAs.</li>
+            </ul>
+
+            <h6>⚙️ Common Actions</h6>
+            <ul>
+              <li>Standardize <b>“Green Diwali Code”</b> across metro cities.</li>
+              <li>Integrate <b>real-time AQI feeds</b> into local weather apps.</li>
+              <li>Offer <b>discounted public transport</b> during Diwali week.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="row">
+        <div class="col-12">
+          <div class="panel">
+            <h5>Yearwise Details</h5>
+            <table class="table table-sm table-striped">
+              <thead>
+                <tr>
+                  <th>City</th>
+                  <th>Year</th>
+                  <th>Start AQI</th>
+                  <th>Diwali AQI</th>
+                  <th>% Change</th>
+                  <th>Excess vs Baseline</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for r in df_yearwise %}
+                <tr>
+                  <td>{{ r['City'] }}</td>
+                  <td>{{ r['Year'] }}</td>
+                  <td>{{ r['Start AQI'] }}</td>
+                  <td>{{ r['Diwali AQI'] }}</td>
+                  <td>{{ r['% Change'] }}</td>
+                  <td>{{ r['Excess above baseline'] }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="footer">
+        🌱 Designed by <b>Jesy Vinoliya</b> · Data Source: <b>CPCB (2020–2025)</b> · Updated: <b>Oct 2025</b>
+      </div>
+    </div>
+  </body>
+</html>
